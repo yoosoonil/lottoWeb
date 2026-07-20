@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="app-header">
+    <div class="header-inner">
+        <a href="/todos" class="logo">📝 할 일 목록</a>
+        <nav class="header-nav">
+            <a href="/lotto">🎱 로또 생성기</a>
+        </nav>
+        <div class="user-info" th:if="${session.loginUserEmail}">
+            <span class="user-email" th:text="${session.loginUserEmail}">user@example.com</span>
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn btn-link">로그아웃</button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>

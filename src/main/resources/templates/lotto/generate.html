@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>로또 번호 생성기</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+    <h2 class="page-title">🎱 로또 번호 생성기</h2>
+
+    <form th:action="@{/lotto}" method="get" class="lotto-form">
+        <label for="count">게임 수</label>
+        <select id="count" name="count">
+            <option th:each="n : ${#numbers.sequence(1, 5)}"
+                    th:value="${n}" th:text="${n} + '게임'"
+                    th:selected="${n == count}"></option>
+        </select>
+        <label class="lotto-checkbox">
+            <input type="checkbox" name="excludePrevious" value="true" th:checked="${excludePrevious}">
+            이전 번호 제외
+        </label>
+        <button type="submit" class="btn btn-primary">번호 생성</button>
+    </form>
+
+    <ul class="lotto-games">
+        <li th:each="game, iter : ${games}" class="lotto-game">
+            <span class="lotto-game-index" th:text="'game ' + ${iter.count}"></span>
+            <span th:each="num : ${game}"
+                  class="lotto-ball"
+                  th:classappend="${num <= 10} ? ' ball-yellow' : (${num <= 20} ? ' ball-blue' : (${num <= 30} ? ' ball-red' : (${num <= 40} ? ' ball-gray' : ' ball-green')))"
+                  th:text="${num}"></span>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

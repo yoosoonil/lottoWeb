@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인 - 할 일 목록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-body">
+<div class="auth-container">
+    <h1 class="auth-title">📝 할 일 목록</h1>
+    <h2 class="auth-subtitle">로그인</h2>
+
+    <p class="msg success" th:if="${param.signup}">회원가입이 완료되었습니다. 로그인해주세요.</p>
+    <p class="msg error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/login}" th:object="${loginRequestDto}" method="post">
+        <input type="hidden" name="redirectURL" th:value="${redirectURL}"/>
+        <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" th:field="*{email}" placeholder="you@example.com" required autofocus>
+        </div>
+        <div class="form-group">
+            <label for="password">비밀번호</label>
+            <input type="password" id="password" th:field="*{password}" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">로그인</button>
+    </form>
+
+    <p class="switch-link">계정이 없으신가요? <a th:href="@{/signup}">회원가입</a></p>
+</div>
+</body>
+</html>
