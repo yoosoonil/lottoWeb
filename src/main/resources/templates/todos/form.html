@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${todoId} ? '할 일 수정' : '새 할 일'">할 일</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -11,7 +12,7 @@
 <main class="container">
     <h1 class="page-title" th:text="${todoId} ? '할 일 수정' : '새 할 일 추가'">할 일</h1>
 
-    <form th:action="${todoId} ? @{/todos/{id}(id=${todoId})} : @{/todos}"
+    <form th:action="${todoId} ? (@{/todos/{id}(id=${todoId})}) : (@{/todos})"
           th:object="${todoFormDto}" method="post" class="todo-form">
         <div class="form-group">
             <label for="title">할 일</label>
