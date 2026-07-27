@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
- * 로그인하지 않은 사용자가 /todos 관련 페이지에 접근하면 로그인 페이지로 리다이렉트한다.
+ * 로그인하지 않은 사용자가 /todos, /lotto 관련 페이지에 접근하면 로그인 페이지로 리다이렉트한다.
  */
 public class LoginCheckInterceptor implements HandlerInterceptor {
 

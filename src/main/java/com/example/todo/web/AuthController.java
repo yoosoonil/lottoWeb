@@ -97,7 +97,7 @@ public class AuthController {
         if (redirectURL != null && !redirectURL.isBlank() && !redirectURL.equals("/login")) {
             return "redirect:" + redirectURL;
         }
-        return "redirect:/todos";
+        return "redirect:/lotto";
     }
 
     @PostMapping("/logout")

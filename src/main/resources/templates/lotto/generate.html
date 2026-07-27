@@ -10,7 +10,20 @@
 <div th:replace="~{fragments/header :: header}"></div>
 
 <main class="container">
-    <h2 class="page-title">🎱 로또 번호 생성기</h2>
+<!--    <h2 class="page-title">🎱 로또 번호 생성기</h2>-->
+
+    <section class="lotto-latest" th:if="${latestResult != null and latestResult.success}">
+        <h3 class="lotto-latest-title"
+            th:text="${latestResult.drwNo} + '회 당첨번호 (' + ${latestResult.drwNoDate} + ')'"></h3>
+        <div class="lotto-balls">
+            <span th:each="num : ${latestResult.numbers}"
+                  class="lotto-ball"
+                  th:classappend="${num <= 10} ? ' ball-yellow' : (${num <= 20} ? ' ball-blue' : (${num <= 30} ? ' ball-red' : (${num <= 40} ? ' ball-gray' : ' ball-green')))"
+                  th:text="${num}"></span>
+            <span class="lotto-plus">+</span>
+            <span class="lotto-ball ball-bonus" th:text="${latestResult.bnusNo}"></span>
+        </div>
+    </section>
 
     <form th:action="@{/lotto}" method="get" class="lotto-form">
         <label for="count">게임 수</label>
@@ -26,15 +39,18 @@
         <button type="submit" class="btn btn-primary">번호 생성</button>
     </form>
 
-    <ul class="lotto-games">
+    <ul class="lotto-games" th:if="${!games.isEmpty()}">
         <li th:each="game, iter : ${games}" class="lotto-game">
             <span class="lotto-game-index" th:text="'game ' + ${iter.count}"></span>
-            <span th:each="num : ${game}"
-                  class="lotto-ball"
-                  th:classappend="${num <= 10} ? ' ball-yellow' : (${num <= 20} ? ' ball-blue' : (${num <= 30} ? ' ball-red' : (${num <= 40} ? ' ball-gray' : ' ball-green')))"
-                  th:text="${num}"></span>
+            <span class="lotto-balls">
+                <span th:each="num : ${game}"
+                      class="lotto-ball"
+                      th:classappend="${num <= 10} ? ' ball-yellow' : (${num <= 20} ? ' ball-blue' : (${num <= 30} ? ' ball-red' : (${num <= 40} ? ' ball-gray' : ' ball-green')))"
+                      th:text="${num}"></span>
+            </span>
         </li>
     </ul>
+    <p class="empty-msg" th:if="${games.isEmpty()}">번호 생성 버튼을 눌러 로또 번호를 받아보세요!</p>
 </main>
 </body>
 </html>
