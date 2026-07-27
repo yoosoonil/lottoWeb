@@ -1,5 +1,7 @@
 package com.example.todo.web;
 
+import com.example.todo.service.LottoResultService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,6 +15,7 @@ import java.util.List;
 import java.util.Set;
 
 @Controller
+@RequiredArgsConstructor
 public class LottoController {
 
     private static final int MIN_NUMBER = 1;
@@ -21,23 +24,28 @@ public class LottoController {
     private static final int MAX_GAME_COUNT = 5;
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    private final LottoResultService lottoResultService;
+
     @GetMapping("/lotto")
-    public String lotto(@RequestParam(defaultValue = "1") int count,
+    public String lotto(@RequestParam(required = false) Integer count,
                          @RequestParam(defaultValue = "false") boolean excludePrevious,
                          Model model) {
-        int gameCount = Math.max(1, Math.min(count, MAX_GAME_COUNT));
+        int gameCount = Math.max(1, Math.min(count != null ? count : 1, MAX_GAME_COUNT));
 
         List<List<Integer>> games = new ArrayList<>();
-        Set<Integer> usedNumbers = new HashSet<>();
-        for (int i = 0; i < gameCount; i++) {
-            List<Integer> numbers = generateNumbers(excludePrevious ? usedNumbers : Set.of());
-            games.add(numbers);
-            usedNumbers.addAll(numbers);
+        if (count != null) {
+            Set<Integer> usedNumbers = new HashSet<>();
+            for (int i = 0; i < gameCount; i++) {
+                List<Integer> numbers = generateNumbers(excludePrevious ? usedNumbers : Set.of());
+                games.add(numbers);
+                usedNumbers.addAll(numbers);
+            }
         }
 
         model.addAttribute("games", games);
         model.addAttribute("count", gameCount);
         model.addAttribute("excludePrevious", excludePrevious);
+        model.addAttribute("latestResult", lottoResultService.getLatestResult());
         return "lotto/generate";
     }
 
