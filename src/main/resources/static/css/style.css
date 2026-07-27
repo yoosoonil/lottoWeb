@@ -333,13 +333,21 @@ a {
     border: 1px solid #e5e7eb;
     border-radius: 10px;
     padding: 12px 16px;
-    flex-wrap: wrap;
 }
 
 .lotto-game-index {
     font-size: 0.85rem;
     color: #9ca3af;
     min-width: 56px;
+    flex-shrink: 0;
+}
+
+.lotto-balls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
 }
 
 .lotto-ball {
@@ -374,12 +382,44 @@ a {
     background-color: #10b981;
 }
 
+.ball-bonus {
+    background-color: #8b5cf6;
+}
+
+/* Latest lotto result */
+.lotto-latest {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.lotto-latest-title {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+.lotto-plus {
+    color: #9ca3af;
+    font-weight: 700;
+}
+
 /* Mobile */
 @media (max-width: 600px) {
     .header-inner {
         padding: 12px 16px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: stretch;
         gap: 8px;
+    }
+
+    .user-info {
+        justify-content: space-between;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid #e5e7eb;
     }
 
     .container {
@@ -421,6 +461,17 @@ a {
         height: 36px;
     }
 
+    .todo-title {
+        flex: 1 1 calc(100% - 48px);
+        min-width: 0;
+    }
+
+    .todo-actions {
+        flex: 1 0 100%;
+        justify-content: flex-end;
+        margin-top: 4px;
+    }
+
     .todo-actions .btn-small {
         padding: 10px 14px;
     }
@@ -445,6 +496,18 @@ a {
     }
 
     .lotto-game {
-        justify-content: center;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .lotto-balls {
+        gap: 8px;
+    }
+
+    .lotto-ball {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
     }
 }
